@@ -1,0 +1,36 @@
+{
+  "name": "now-next-later",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Generate a self-contained HTML board from Markdown.",
+  "author": "Michiel van der Geest <hello@michielvandergeest.com>",
+  "bin": {
+    "now-next-later": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "example.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc && node --input-type=module -e \"import { cpSync } from 'node:fs'; cpSync('src/templates', 'dist/templates', { recursive: true });\"",
+    "generate": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}
